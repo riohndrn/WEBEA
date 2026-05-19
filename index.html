@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mulai Trading dengan EA/BOT yang Terbukti & Terukur</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* === [1] PENGATURAN GLOBAL === */
+        :root {
+            --dark-bg: #0A1931;        /* Biru Navy Gelap */
+            --dark-card: #183153;      /* Biru lebih terang untuk kartu */
+            --accent-green: #10B981;   /* Hijau Finansial */
+            --accent-gold: #F59E0B;    /* Emas */
+            --text-light: #E0E0E0;     /* Abu-abu Muda (Teks) */
+            --text-dark: #121212;      /* Hitam (Teks di bg terang) */
+            --text-white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+        }
+
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.8rem; }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* === [2] TOMBOL (BUTTONS) === */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: var(--text-white);
+        }
+        .btn-primary:hover {
+            background-color: #0da874;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-white);
+            border: 2px solid var(--text-white);
+        }
+        .btn-secondary:hover {
+            background-color: var(--text-white);
+            color: var(--dark-bg);
+        }
+
+        /* === [3] NAVIGASI === */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(10, 25, 49, 0.85); /* Background semi-transparan */
+            backdrop-filter: blur(10px); /* Efek Glassy */
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid #183153;
+        }
+        nav .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-white);
+            text-decoration: none;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav ul li {
+            margin-left: 2rem;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: var(--accent-green);
+        }
+        
+        /* === [4] HERO SECTION === */
+        header.hero {
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 2rem;
+            background-image: linear-gradient(rgba(10, 25, 49, 0.95), rgba(10, 25, 49, 0.95)), url('https://images.unsplash.com/photo-1611974783360-8f05e9747e8a?q=80&w=2070&auto=format&fit=crop'); /* Gambar chart tipis */
+            background-size: cover;
+            background-position: center;
+        }
+        header.hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            font-weight: 900;
+        }
+        header.hero p {
+            font-size: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        header.hero .hero-buttons {
+            margin-top: 2rem;
+        }
+        header.hero .hero-buttons .btn {
+            margin-right: 1rem;
+        }
+        /* Ganti URL dengan gambar/animasi bot Anda */
+        header.hero .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* === [5] TRUST BAR === */
+        .trust-bar {
+            background-color: var(--dark-card);
+            padding: 20px 0;
+        }
+        .trust-bar .container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+        }
+        .trust-bar .trust-item {
+            color: var(--text-light);
+        }
+        .trust-bar .trust-item i {
+            color: var(--accent-green);
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        /* === [6] PROBLEM-SOLUTION (Light Section) === */
+        .problem-solution {
+            background-color: #F9FAFB;
+            color: var(--text-dark);
+        }
+        .problem-solution h2 { color: var(--text-dark); }
+        .problem-solution .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .problem-solution .card {
+            background: var(--text-white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .problem-solution .card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .problem-solution .card-problem i { color: #EF4444; } /* Merah */
+        .problem-solution .card-solution {
+            border: 2px solid var(--accent-green);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
+        }
+        .problem-solution .card-solution i { color: var(--accent-green); }
+
+        /* === [7] PRODUCTS === */
+        .products {
+            background-color: var(--dark-bg);
+        }
+        .products .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .products .product-card {
+            background: var(--dark-card);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid #2a4a75;
+        }
+        .products .product-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        .products .product-card ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        .products .product-card ul li i {
+            color: var(--accent-green);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .products .product-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* === [8] PERFORMANCE (Light Section) === */
+       .performance {
+            background-color: #F9FAFB;
+            color: var(--text-dark);
+        }
+        .performance h2 { color: var(--text-dark); }
+        .performance .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .performance .stat-box {
+            background: var(--text-white);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .performance .stat-box h4 {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .performance .stat-box .value-gain {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+        .performance .stat-box .value-drawdown {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #EF4444; /* Merah */
+        }
+        .performance .disclaimer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* === [8b] MYFXBOOK WIDGET MOCKUP === */
+        /* --- PERUBAHAN DI SINI --- */
+        .myfxbook-widget-mockup {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            max-width: 900px;
+            margin: 0 auto;
+            color: #333;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Menjaga sudut bulat */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .fx-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: #f9f9f9;
+            border-bottom: 1px solid #eee;
+        }
+        .fx-logo {
+            height: 30px;
+            width: auto;
+            margin-right: 15px;
+        }
+        .fx-title h4 {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: #1a73e8; /* Biru Myfxbook */
+        }
+        .fx-title span {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .fx-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Statistik di kiri, grafik di kanan */
+            gap: 1rem;
+            padding: 15px;
+        }
+        .fx-stats .stat-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            padding: 5px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .fx-stats .stat-item .label {
+            color: #555;
+            font-weight: bold;
+        }
+        .fx-stats .stat-item .value {
+            font-weight: bold;
+        }
+        .fx-stats .stat-item .value.gain { color: var(--accent-green); }
+        .fx-stats .stat-item .value.drawdown { color: #EF4444; }
+
+        .fx-graph {
+            border: 1px solid #eee;
+            border-radius: 5px;
+            background: #fafafa;
+            display: flex;
+            align-items: flex-end; /* Grafik mulai dari bawah */
+            padding: 10px;
+        }
+        .fx-graph svg {
+            width: 100%;
+            height: 150px; /* Tinggi area grafik */
+        }
+        
+        .fx-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: #f9f9f9;
+            border-top: 1px solid #eee;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .fx-footer .verified {
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+        .fx-footer .verified i {
+            margin-right: 5px;
+        }
+
+        /* Responsive untuk Widget Myfxbook */
+        @media (max-width: 768px) {
+            .fx-content {
+                grid-template-columns: 1fr; /* Susun statistik dan grafik ke bawah */
+            }
+            .fx-graph {
+                order: -1; /* Pindahkan grafik ke atas di HP */
+            }
+        }
+
+        /* === [9] TESTIMONIALS === */
+        .testimonials {
+            background-color: var(--dark-bg);
+        }
+        .testimonials .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .testimonials .testimonial-card {
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #2a4a75;
+            position: relative;
+        }
+        .testimonials .testimonial-card .quote-icon {
+            font-size: 2.5rem;
+            color: var(--accent-green);
+            opacity: 0.5;
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+        }
+        .testimonials .testimonial-card p {
+            font-style: italic;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .testimonials .testimonial-card .author {
+            font-weight: 700;
+            color: var(--text-white);
+        }
+        .testimonials .testimonial-card .location {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        .testimonials .testimonial-card .stars {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* === [10] PRICING (Light Section) === */
+        .pricing {
+            background-color: #F9FAFB;
+            color: var(--text-dark);
+        }
+        .pricing h2, .pricing h3 { color: var(--text-dark); }
+        .pricing .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr 1fr; /* Kolom tengah lebih besar */
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .pricing .pricing-card {
+            background: var(--text-white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .pricing .pricing-card.popular {
+            transform: scale(1.05); /* Sedikit lebih besar */
+            border: 3px solid var(--accent-green);
+            box-shadow: 0 8px 30px rgba(16, 185, 129, 0.3);
+            position: relative;
+        }
+        .pricing .pricing-card.popular .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-green);
+            color: var(--text-white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        .pricing .pricing-card .price {
+            margin: 1.5rem 0;
+        }
+        /* INI BAGIAN HARGA CORET */
+        .pricing .pricing-card .price-old {
+            font-size: 1.2rem;
+            color: #777;
+            text-decoration: line-through; /* Coret */
+            margin-right: 10px;
+        }
+        .pricing .pricing-card .price-new {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-bg);
+        }
+        .pricing .pricing-card .price-new span {
+            font-size: 1rem;
+            color: #555;
+            font-weight: 400;
+        }
+        .pricing .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 2rem 0;
+        }
+        .pricing .pricing-card ul li {
+            margin-bottom: 0.8rem;
+        }
+        .pricing .pricing-card ul li i {
+            color: var(--accent-green);
+            margin-right: 10px;
+        }
+        .pricing .pricing-card .btn-primary {
+            width: 100%;
+        }
+        .pricing .pricing-card .btn-secondary {
+            width: 100%;
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+        .pricing .pricing-card .btn-secondary:hover {
+            background: var(--accent-green);
+            color: var(--text-white);
+        }
+
+        /* === [11] FAQ === */
+        .faq {
+            background-color: var(--dark-bg);
+        }
+        .faq .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq details {
+            background: var(--dark-card);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #2a4a75;
+        }
+        .faq summary {
+            padding: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text-white);
+            cursor: pointer;
+            list-style: none; /* Hapus panah default */
+            position: relative;
+        }
+        /* Tambah ikon + / - */
+        .faq summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.2s;
+        }
+        .faq details[open] summary::after {
+            content: '−';
+            transform: translateY(-50%) rotate(180deg);
+        }
+        .faq .faq-answer {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            border-top: 1px solid #2a4a75;
+        }
+
+        /* === [12] FINAL CTA === */
+        .cta-final {
+            background: linear-gradient(45deg, var(--dark-bg) 0%, var(--accent-green) 100%);
+            text-align: center;
+        }
+        .cta-final h2 {
+            font-size: 2.8rem;
+        }
+        .cta-final .guarantee {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+        .cta-final .guarantee i {
+            margin-right: 10px;
+        }
+        .cta-final p {
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.1rem;
+        }
+
+        /* === [13] FOOTER === */
+        footer {
+            background: #050d1a;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        footer .disclaimer {
+            font-size: 0.8rem;
+            color: #777;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+            font-style: italic;
+        }
+        footer .copyright {
+            color: #aaa;
+        }
+
+        /* === [14] RESPONSIVE (Untuk HP) === */
+        @media (max-width: 992px) {
+            header.hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            header.hero .hero-image {
+                display: none; /* Sembunyikan gambar di HP agar fokus ke teks */
+            }
+            .problem-solution .card-grid,
+            .products .product-grid,
+            .testimonials .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .performance .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing .pricing-card {
+                margin-bottom: 2rem;
+            }
+            .pricing .pricing-card.popular {
+                transform: scale(1); /* Hilangkan efek zoom di HP */
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            header.hero h1 { font-size: 2.8rem; }
+            
+            .trust-bar .container {
+                flex-direction: column;
+            }
+            .trust-bar .trust-item {
+                margin-bottom: 1rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            nav .logo { margin-bottom: 0.5rem; }
+            nav ul li { margin: 0 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">RIOTRADE FX</a>
+        <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#products">Produk</a></li>
+            <li><a href="#performance">Performa</a></li>
+            <li><a href="#pricing">Harga</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="container">
+            <div class="hero-text">
+                <h1>Trading Otomatis, Profit Konsisten.</h1>
+                <p>Tinggalkan cara trading manual yang melelahkan. Biarkan EA (Bot) Trading canggih dan Sinyal Premium kami bekerja 24/7 untuk Anda.</p>
+                <div class="hero-buttons">
+                    <a href="#pricing" class="btn btn-primary">Mulai Sekarang &rarr;</a>
+                    <a href="#performance" class="btn btn-secondary">Lihat Performa Kami</a>
+                </div>
+            </div>
+            <div class="hero-image">
+            
+            </div>
+        </div>
+    </header>
+
+    <section class="trust-bar">
+        <div class="container">
+            <div class="trust-item">
+                <i class="fas fa-check-circle"></i> <span>Performa Terverifikasi</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-headset"></i> <span>Dukungan Penuh 24/7</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-shield-alt"></i> <span>Garansi Uang Kembali</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-users"></i> <span>100+ Klien Puas</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem-solution" id="problem">
+        <div class="container">
+            <h2 class="section-title">Lelah Trading Manual? Emosi Mengacaukan Rencana?</h2>
+            <div class="card-grid">
+                <div class="card card-problem">
+                    <i class="fas fa-clock"></i>
+                    <h3>Terjebak di Depan Chart</h3>
+                    <p>Menghabiskan waktu berjam-jam menganalisis pasar tanpa hasil pasti.</p>
+                </div>
+                <div class="card card-problem">
+                    <i class="fas fa-brain"></i>
+                    <h3>Keputusan Emosional</h3>
+                    <p>Sering *cut loss* terlalu cepat atau *hold profit* terlalu lama karena takut dan serakah.</p>
+                </div>
+                <div class="card card-solution">
+                    <i class="fas fa-robot"></i>
+                    <h3>Solusi: Trading Otomatis</h3>
+                    <p>Sistem kami bekerja logis, tanpa emosi, dan mengeksekusi peluang terbaik 24/7.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>EA (Bot) Trading Canggih</h3>
+                    <p>Bot kami adalah hasil riset mendalam dan strategi teruji. Didesain untuk mengeksekusi perdagangan secara presisi, logis, dan tanpa emosi.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Trading 24/7 Non-Stop bahkan saat Anda tidur.</li>
+                        <li><i class="fas fa-check-circle"></i> Eksekusi Logis & Tanpa Emosi (No Baper).</li>
+                        <li><i class="fas fa-check-circle"></i> Manajemen Risiko Terintegrasi (SL/TP Otomatis).</li>
+                        <li><i class="fas fa-check-circle"></i> Mudah Dipasang di MT4/MT5 (Ada Panduan).</li>
+                    </ul>
+                    <a href="#pricing" class="btn btn-secondary">Pelajari EA Kami</a>
+                </div>
+                <div class="product-image">
+                  <h1>Hasil Reset/BackTest Kami</h1>
+                    <img src="picture11.jpeg" alt="EA Bot Trading">
+                </div>
+            </div>
+
+            <div class="product-grid" style="margin-top: 4rem;">
+                <div class="product-image">
+                  <h1>Hasil Sinyal Premium Kami</h1>
+                    <img src="picture12.jpeg" alt="Sinyal Premium">
+                </div>
+                <div class="product-card">
+                    <h3>Sinyal Premium Akurat</h3>
+                    <p>Bagi Anda yang ingin kontrol penuh. Sinyal kami dihasilkan oleh bot analitik canggih dan dikirim instan ke Telegram Anda.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Notifikasi Instan via Telegram.</li>
+                        <li><i class="fas fa-check-circle"></i> Akurasi Teruji dengan Win-Rate tinggi.</li>
+                        <li><i class="fas fa-check-circle"></i> Sangat Jelas: Ada Entry, Stop Loss (SL), & Take Profit (TP).</li>
+                        <li><i class="fas fa-check-circle"></i> Mencakup Forex, Emas (XAUUSD), dan Kripto.</li>
+                    </ul>
+                    <a href="#pricing" class="btn btn-secondary">Langganan Sinyal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="performance" id="performance">
+        <div class="container">
+            <h2 class="section-title">Transparansi adalah Kunci. Lihat Performa Kami.</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h4>Total Gain</h4>
+                    <div class="value-gain">+124.5%</div>
+                </div>
+                <div class="stat-box">
+                    <h4>Monthly Gain</h4>
+                    <div class="value-gain">+8.2%</div>
+                </div>
+                <div class="stat-box">
+                    <h4>Max. Drawdown</h4>
+                    <div class="value-drawdown">7.5%</div>
+                </div>
+            </div>
+            
+            <div class="myfxbook-widget-mockup">
+                <div class="fx-header">
+                    <img src="https://www.myfxbook.com/images/logo.png" alt="Myfxbook Logo" class="fx-logo">
+                    <div class="fx-title">
+                        <h4>RIOTRADEFX BOT PRO V2</h4>
+                        <span>HFM_MARKET | Real (USD)</span>
+                    </div>
+                </div>
+                <div class="fx-content">
+                    <div class="fx-stats">
+                        <div class="stat-item">
+                            <span class="label">Gain:</span>
+                            <span class="value gain">+124.5%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Abs. Gain:</span>
+                            <span class="value gain">+120.1%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Drawdown:</span>
+                            <span class="value drawdown">7.5%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Monthly:</span>
+                            <span class="value gain">+8.2%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Deposits:</span>
+                            <span class="value">$5,000.00</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Balance:</span>
+                            <span class="value">$12,450.00</span>
+                        </div>
+                    </div>
+                    <div class="fx-graph">
+                        <svg viewBox="0 0 100 50" preserveAspectRatio="none">
+                            <path d="M 0 40 L 10 35 L 20 38 L 30 30 L 40 25 L 50 28 L 60 20 L 70 15 L 80 18 L 90 10 L 100 12" 
+                                  fill="none" stroke="#10B981" stroke-width="1.5" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="fx-footer">
+                    <span class="verified"><i class="fas fa-check-circle"></i> Track Record Verified</span>
+                    <span>Updated: 2 mins ago</span>
+                </div>
+            </div>
+            <p class="disclaimer">*Penting: Performa masa lalu tidak menjamin hasil di masa depan. Trading memiliki risiko. Gunakan manajemen risiko yang bijak.</p>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Apa Kata Mereka yang Telah Bergabung?</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Saya sudah mencoba puluhan EA, baru kali ini menemukan yang stabil. Profitnya konsisten dan drawdown-nya rendah. Tim support-nya juga sangat membantu!"</p>
+                    <div class="author-info">
+                        <h4 class="author">Bpk. Hermawan</h4>
+                        <span class="location">Trader, Jakarta</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Sebagai karyawan, sinyal premium ini sangat membantu. Jelas, akurat, dan sinyalnya tidak spam. Cukup ikuti SL dan TP-nya, profit bersih mingguan sudah di tangan."</p>
+                    <div class="author-info">
+                        <h4 class="author">Rina Astuti</h4>
+                        <span class="location">Karyawan, Surabaya</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p>"Awalnya ragu, tapi setelah gabung grup premium dan lihat cara kerja tim support-nya, saya yakin. Profesional. EA-nya benar-benar bekerja sesuai yang dijanjikan."</p>
+                    <div class="author-info">
+                        <h4 class="author">David L.</h4>
+                        <span class="location">Wiraswasta, Medan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Mulai Hasilkan Profit Otomatis Anda Hari Ini</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Jalur IB</h3>
+                    <h3>(Free Tidak Berbayar)</h3>
+                    <div class="price">
+                        <span class="price-old">Rp 250.000</span>
+                        <div class="price-new">Rp 0<span>/Permanen</span></div>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Semua Fitur EA PRO V2 PERMANEN</li>
+                        <li><i class="fas fa-check"></i> Panduan Pemasangan Sampai Profit</li>
+                        <li><i class="fas fa-check"></i> Konsultasi Strategi (1-on-1)</li>
+                        <li><i class="fas fa-check"></i> Mendapat Update Versi Selanjutnya GRATIS/FREE</li>
+                    </ul>
+                    <a href="https://t.me/riotradefx?text=Halo%20min,%20saya%20mau%20beli%20EA%20jalur%20IB" target="blank" class="btn btn-secondary">Pilih Paket IB</a>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge"><i class="fas fa-star"></i> PALING POPULER</div>
+                    <h3>Paket Populer</h3>
+                    <div class="price">
+                        <span class="price-old">Rp 250.000</span>
+                        <div class="price-new">Rp 110.000<span>/5 bulan</span></div>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Max 2 Lisensi Akun Real</li>
+                        <li><i class="fas fa-check"></i> Max 2 Lisensi Akun Demo</li>
+                        <li><i class="fas fa-check"></i> Panduan Instalasi Sampai Profit</li>
+                        <li><i class="fas fa-check"></i> Dukungan Penuh Tim Teknis</li>
+                    </ul>
+                    <a href="https://t.me/riotradefx?text=Halo%20min,%20saya%20mau%20beli%20EA%20paket%20Populer" target="blank" class="btn btn-primary">Dapatkan Paket Populer</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Paket Ultimate EA</h3>
+                    <div class="price">
+                        <span class="price-old">Rp 499.000</span>
+                        <div class="price-new">Rp 250.000<span>/Total</span></div>
+                    </div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> <strong>Semua Fitur EA PRO V2 PERMANEN</strong></li>
+                        <li><i class="fas fa-check"></i> <strong>+ Sinyal Trading Premium PERMANEN</strong></li>
+                        <li><i class="fas fa-check"></i> 3 Grup VIP Eksklusif </li>
+                        <li><i class="fas fa-check"></i> Panduan Pemasangan Sampai Profit</li>
+                        <li><i class="fas fa-check"></i> Konsultasi Strategi (1-on-1)</li>
+                        <li><i class="fas fa-check"></i> Mendapat Update Versi Selanjutnya GRATIS/FREE</li>
+                        <li><i class="fas fa-check"></i> Mendapat hak milik ea 100% (ea bisa dijual ulang)</li>
+                    </ul>
+                    <a href="https://t.me/riotradefx?text=Halo%20min,%20saya%20mau%20beli%20EA%20paket%20Ultimate" target="blank" class="btn btn-secondary">Dapatkan Paket Ultimate</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            <div class="faq-container">
+                <details>
+                    <summary>Apakah ini aman? Apakah ini skema ponzi/MLM?</summary>
+                    <div class="faq-answer">
+                        <p>100% aman. Ini BUKAN titip dana, ponzi, atau MLM. Anda membeli perangkat lunak (EA) atau langganan sinyal. Dana Anda tetap berada di akun broker Anda sendiri dan hanya Anda yang bisa mengaksesnya.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Berapa minimal modal untuk menggunakan EA/Bot ini?</summary>
+                    <div class="faq-answer">
+                        <p>Kami merekomendasikan minimal $100 di akun cent atau $10 di akun standar untuk manajemen risiko yang ideal. Semakin besar modal, semakin aman ketahanannya.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Apakah saya perlu mengerti trading untuk menggunakannya?</summary>
+                    <div class="faq-answer">
+                        <p>Untuk EA/Bot, Anda hanya perlu mengikuti panduan instalasi di PC/VPS. Kami akan bantu. Untuk Sinyal, Anda perlu tahu dasar cara *entry* posisi (Buy/Sell, pasang SL/TP) di platform trading Anda.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Apakah ada jaminan pasti profit?</summary>
+                    <div class="faq-answer">
+                        <p>Tidak ada satupun sistem trading di dunia yang menjamin profit 100%. Trading selalu memiliki risiko. Namun, sistem kami dirancang untuk memaksimalkan peluang profit 85% dan meminimalkan risiko berdasarkan data historis yang teruji.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-final">
+        <div class="container">
+            <div class="guarantee">
+                <i class="fas fa-shield-alt"></i> Garansi Uang Kembali 30 Hari
+            </div>
+            <h2>Masih Ragu? Ambil Langkah Cerdas Sekarang.</h2>
+            <p>Jangan biarkan emosi mengendalikan trading Anda. Gunakan sistem yang telah terbukti dan biarkan teknologi bekerja untuk Anda. Kami jamin Anda tidak akan kecewa.</p>
+            <a href="#pricing" class="btn btn-primary" style="background-color: var(--text-white); color: var(--dark-bg); font-size: 1.2rem; padding: 15px 35px;">Bergabung Sekarang!</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="disclaimer">
+                <strong>Peringatan Risiko:</strong> Perdagangan valuta asing (Forex) dan CFD memiliki risiko tinggi dan mungkin tidak cocok untuk semua investor. Kinerja masa lalu bukan jaminan hasil di masa depan. Seluruh konten di situs ini hanya untuk tujuan edukasi dan informasi, bukan merupakan saran investasi.
+            </p>
+            <p class="copyright">
+                © 2024 [RioTradeFX]. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+    
+    <script type="text/javascript">
+	atOptions = {
+		'key' : '39fd0dc46114ec9872010f428a380c86',
+		'format' : 'iframe',
+		'height' : 300,
+		'width' : 160,
+		'params' : {}
+	};
+    
+</body>
+</html>
